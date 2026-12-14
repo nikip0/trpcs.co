@@ -17,4 +17,4 @@ The live site is the `gh-pages` branch, which holds the contents of `site/`:
 
     git add -A && git commit -m "Update site"
     git push origin main
-    git subtree push --prefix site origin gh-pages
+    git push --force origin "$(git subtree split --prefix site main)":gh-pages
