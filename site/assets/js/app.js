@@ -104,6 +104,7 @@
 
   /* ---------------- home ---------------- */
   function initHome() {
+    if (!$("#home-beach")) return;
     const pick = ids => ids.map(byId).map(card).join("");
     $("#home-beach").innerHTML = pick(["hibiscus-triangle-top", "dawn-patrol-boardshort", "paradiso-print-trunk", "shorebreak-bandeau-top", "stripe-scallop-boardshort", "volley-swim-trunk"]);
     $("#home-post").innerHTML = pick(["boxy-sunfade-hoodie", "sunset-league-short", "boxy-sunrise-tee", "jetty-long-short", "tropics-arch-hoodie", "court-mesh-short"]);

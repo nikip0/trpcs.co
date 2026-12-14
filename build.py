@@ -5,7 +5,7 @@ import os
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 SITE = "https://trpcs.co"
-V = "3"
+V = "4"
 
 NAV = [
     ("shop.html", "Shop all", []),
@@ -147,44 +147,9 @@ PAGES["index.html"] = ("", "Tropics is a surf-inspired clothing brand, establish
 
 <section class="split" aria-label="Collections">
   <a href="beachwear.html">{film("ride", "", '<span class="split-no">01</span><div class="split-txt"><h2>beachwear</h2><p>Bikinis<br>Board shorts<br>Swim trunks</p></div>')}</a>
-  <a href="post-beach.html">{film("walk", "", '<span class="split-no">02</span><div class="split-txt"><h2>post beach</h2><p>Long shorts<br>Basketball shorts<br>Boxy hoodies · Tees</p></div>')}</a>
+  <a href="post-beach.html">{film("walk", "", '<span class="split-no">02</span><div class="split-txt"><h2>post beach</h2><p>Long shorts<br>Basketball shorts<br>Boxy hoodies<br>Tees</p></div>')}</a>
 </section>
 <style>.hero .film,.split .film{{height:100%}}</style>
-
-<div class="sec-head"><h2>in the water</h2><a href="beachwear.html">All beachwear →</a></div>
-<section class="grid" id="home-beach" aria-label="Beachwear picks"></section>
-
-<section style="height:min(78vh,720px);min-height:380px;margin-top:2px">
-  {film("lineup", "", '<div class="break-txt"><p>made for the hour before, and the whole day after.<small>Tropics · Est. 2024</small></p></div><div class="film-tc"><i></i>Reel 04 · Outside</div>')}
-</section>
-<style>section>.film{{height:100%}}</style>
-
-<div class="sec-head"><h2>out of the water</h2><a href="post-beach.html">All post beach →</a></div>
-<section class="grid" id="home-post" aria-label="Post Beach picks"></section>
-
-<section class="strip" aria-label="Films">
-  <div class="strip-head"><h2>the reels</h2><a href="films.html">Watch all films →</a></div>
-  <div class="strip-rail" data-reels></div>
-</section>
-
-<section class="story">
-  {film("silhouette")}
-  <div class="story-txt">
-    <h2>sun-faded<br>since 2024.</h2>
-    <div class="prose"><p>Tropics started with one pair of board shorts and a simple idea: make the things you wear into the water, and the things you pull on when you get out, with the same care.</p><p>Everything is dyed, washed and left to fade so it feels like it already has a few summers in it.</p></div>
-    <a class="btn" href="about.html">Our story</a>
-  </div>
-</section>
-
-<section class="outro film">
-  <img class="still" src="assets/img/sunset.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" poster="assets/img/sunset.jpg" src="assets/video/sunset.mp4"></video><span class="scratch"></span>
-  <div class="outro-in"><div>
-    <h2>see you<br>out there.</h2>
-    <p>Join the list for first word on drops, restocks and new reels.</p>
-    <form class="signup" data-signup><label class="sr" for="o-email">Email address</label><input id="o-email" name="email" type="email" required placeholder="Email address" autocomplete="email"><button>Subscribe</button></form>
-    <p class="form-msg" role="status"></p>
-  </div></div>
-</section>
 ''', "")
 
 
