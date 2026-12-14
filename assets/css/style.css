@@ -135,12 +135,12 @@ body.film-off .film video, body.film-off .grain, body.film-off .film::before, bo
 @keyframes ticker { to { transform: translateX(-50%); } }
 
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--cream); }
-.split a { display: block; height: min(88vh, 860px); min-height: 440px; }
+.split a { display: block; height: 100svh; min-height: 480px; }
 .split .film video { transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
 .split a:hover video { transform: scale(1.05); }
 .split-txt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 22px var(--gutter); color: var(--cream); display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; text-shadow: 0 0 10px rgba(0,0,0,.4); }
 .split-txt h2 { font-family: var(--display); font-stretch: 100%; font-weight: 400; text-transform: lowercase; font-size: clamp(44px, 6.4vw, 104px); line-height: .9; letter-spacing: -.02em; }
-.split-txt p { font-weight: 800; text-align: right; line-height: 1.5; }
+.split-txt p { font-weight: 800; text-align: right; line-height: 1.5; white-space: nowrap; }
 .split-no { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 4; color: var(--cream); font-weight: 900; }
 
 .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 46px var(--gutter) 14px var(--rail); }
@@ -360,7 +360,7 @@ table.sz td { font-weight: 600; text-transform: none; }
   .grid-break { margin-left: 0; }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .split { grid-template-columns: 1fr; }
-  .split a { height: 62vh; }
+  .split a { height: 82svh; }
   .pdp { grid-template-columns: 1fr; }
   .pdp-stage { position: relative; height: auto; aspect-ratio: 1 / 1.05; padding-top: 30px; }
   .pdp-info { padding: 26px var(--gutter) 50px; max-width: none; }
