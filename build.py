@@ -5,7 +5,7 @@ import os
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 SITE = "https://trpcs.co"
-V = "4"
+V = "7"
 
 NAV = [
     ("shop.html", "Shop all", []),
@@ -58,7 +58,7 @@ def shell(fname, title, desc, page, main, body_attrs=""):
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Shrikhand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Anton&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?v={V}">
 </head>
 <body data-page="{page}" class="at-top" {body_attrs}>

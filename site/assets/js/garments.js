@@ -31,7 +31,7 @@
     ziphoodie: {
       d: "M140 84 L58 122 L16 338 L70 352 L100 214 L100 392 L300 392 L300 214 L330 352 L384 338 L342 122 L260 84 Q250 26 200 24 Q150 26 140 84 Z",
       chest: [152, 196],
-      lines: (c, a) => `<path d="M140 84 Q150 26 200 24 Q250 26 260 84 Q200 142 140 84 Z" fill="${dark(c, .14)}"/><path d="M160 84 Q200 124 240 84 Q226 52 200 52 Q174 52 160 84Z" fill="${dark(c, .34)}" stroke="none"/><path d="M200 112 V392" stroke="${a}" stroke-width="3" stroke-dasharray="3 3"/><path d="M118 300 L160 300 L166 362 L112 362 Z M282 300 L240 300 L234 362 L288 362 Z" opacity=".6"/><path d="M100 376 H300" opacity=".6"/><path d="M22 318 L76 332 M378 318 L324 332" opacity=".5"/><text x="150" y="200" font-family="Shrikhand, serif" font-size="17" fill="${a}" stroke="none" text-anchor="middle">tropics</text>`
+      lines: (c, a) => `<path d="M140 84 Q150 26 200 24 Q250 26 260 84 Q200 142 140 84 Z" fill="${dark(c, .14)}"/><path d="M160 84 Q200 124 240 84 Q226 52 200 52 Q174 52 160 84Z" fill="${dark(c, .34)}" stroke="none"/><path d="M200 112 V392" stroke="${a}" stroke-width="3" stroke-dasharray="3 3"/><path d="M118 300 L160 300 L166 362 L112 362 Z M282 300 L240 300 L234 362 L288 362 Z" opacity=".6"/><path d="M100 376 H300" opacity=".6"/><path d="M22 318 L76 332 M378 318 L324 332" opacity=".5"/><text x="150" y="200" font-family="Anton, sans-serif" font-size="17" fill="${a}" stroke="none" text-anchor="middle">TROPICS</text>`
     },
     boardshort: { d: shorts(250, 16), L: 250, f: 16, lace: true },
     "boardshort-long": { d: shorts(290, 18), L: 290, f: 18, lace: true },
@@ -93,7 +93,7 @@
     if (pat === "side") {
       const h = 70 + s.L, f = s.f;
       return `<path d="M96 70 L116 70 L${116 - f} ${h} L${96 - f} ${h} Z M304 70 L284 70 L${284 + f} ${h} L${304 + f} ${h} Z" fill="${acc}"/><path d="M122 70 L128 70 L${128 - f} ${h} L${122 - f} ${h} Z M278 70 L272 70 L${272 + f} ${h} L${278 + f} ${h} Z" fill="${acc}"/>` +
-        (s.band ? `<text x="${250}" y="${h - 16}" font-family="Shrikhand, serif" font-size="20" fill="${acc}" text-anchor="middle">tropics</text>` : "");
+        (s.band ? `<text x="${250}" y="${h - 16}" font-family="Anton, sans-serif" font-size="20" fill="${acc}" text-anchor="middle">TROPICS</text>` : "");
     }
     if (pat === "sunset") {
       if (s.L) {
@@ -104,7 +104,7 @@
       return `<g transform="translate(${cx} ${cy + 26})"><path d="M-70 0 A70 70 0 0 1 70 0 Z" fill="${c2}"/><path d="M-52 0 A52 52 0 0 1 52 0 Z" fill="${acc}"/><path d="M-32 0 A32 32 0 0 1 32 0 Z" fill="${c3}"/><rect x="-80" y="-13" width="160" height="5" fill="${base}"/><rect x="-80" y="-27" width="160" height="4" fill="${base}"/><rect x="-80" y="-40" width="160" height="3" fill="${base}"/><text y="22" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="12" letter-spacing="3" fill="${acc}" text-anchor="middle">TROPICS · EST. 2024</text></g>`;
     }
     if (pat === "word") {
-      return `<text x="${cx}" y="${cy + 8}" font-family="Shrikhand, serif" font-size="54" fill="${acc}" text-anchor="middle" letter-spacing="-1">tropics</text>`;
+      return `<text x="${cx}" y="${cy + 8}" font-family="Anton, sans-serif" font-size="54" fill="${acc}" text-anchor="middle" letter-spacing="1">TROPICS</text>`;
     }
     if (pat === "arch") {
       const id = "arc" + (++uid);

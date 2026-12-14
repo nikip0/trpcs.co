@@ -113,8 +113,8 @@ window.TROPICS = {
     /* ------------ POST BEACH · basketball shorts ------------ */
     { id: "court-mesh-short", name: "Court Mesh Short", col: "post-beach", type: "basketball-shorts", price: 96, shape: "bball", pattern: "side", sizes: "S M L XL XXL", care: "cotton",
       colors: [["Lagoon / Bone", "#3f7f80", "#ecdfc4"], ["Washed Black / Mustard", "#2b2823", "#dfa53a"], ["Bone / Rust", "#e6d9bd", "#b9552e"]],
-      desc: "A double-layer mesh basketball short with side taping and the tropics script at the hem. For the court behind the car park.",
-      details: ["Double-layer recycled poly mesh", "8 inch inseam, falls just above the knee", "Side pockets, embroidered hem script"], pair: ["tropics-logo-tee", "boxy-sunfade-hoodie", "volley-swim-trunk"] },
+      desc: "A double-layer mesh basketball short with side taping and the Tropics logo at the hem. For the court behind the car park.",
+      details: ["Double-layer recycled poly mesh", "8 inch inseam, falls just above the knee", "Side pockets, embroidered hem logo"], pair: ["tropics-logo-tee", "boxy-sunfade-hoodie", "volley-swim-trunk"] },
     { id: "sunset-league-short", name: "Sunset League Short", col: "post-beach", type: "basketball-shorts", price: 102, shape: "bball", pattern: "sunset", sizes: "S M L XL XXL", care: "cotton", tag: "New",
       colors: [["Burnt Orange", "#d8672f", "#e8c06a"], ["Cocoa", "#6a4830", "#e8c06a"]],
       desc: "Our league short with a setting-sun applique on the left leg and contrast hem band. Heavier mesh, longer cut.",
@@ -123,7 +123,7 @@ window.TROPICS = {
     /* ------------ POST BEACH · hoodies ------------ */
     { id: "boxy-sunfade-hoodie", name: "Boxy Sunfade Hoodie", col: "post-beach", type: "hoodies", price: 168, shape: "hoodie", pattern: "word", sizes: "S M L XL XXL", care: "cotton", tag: "New",
       colors: [["Sunfade Rust", "#b9623e", "#f2e9d6"], ["Bone", "#e6d9bd", "#b9552e"], ["Faded Black", "#3a3631", "#e8c06a"]],
-      desc: "A cropped, boxy pullover in 500 gsm fleece, dyed then left to fade unevenly across the shoulders. Script logo at the chest.",
+      desc: "A cropped, boxy pullover in 500 gsm fleece, dyed then left to fade unevenly across the shoulders. Block logo at the chest.",
       details: ["500 gsm loopback cotton fleece", "Boxy, cropped body with dropped shoulder", "Double-layer hood, no drawcord"], pair: ["jetty-long-short", "court-mesh-short", "dawn-patrol-boardshort"] },
     { id: "tropics-arch-hoodie", name: "Tropics Arch Hoodie", col: "post-beach", type: "hoodies", price: 174, shape: "hoodie", pattern: "arch", sizes: "S M L XL XXL", care: "cotton",
       colors: [["Lagoon", "#3f7f80", "#ecdfc4"], ["Mustard", "#d39c38", "#6a4830"], ["Ash", "#bdb5a3", "#2f4460"]],
@@ -132,12 +132,12 @@ window.TROPICS = {
     { id: "offshore-zip-hoodie", name: "Offshore Zip Hoodie", col: "post-beach", type: "hoodies", price: 182, shape: "ziphoodie", pattern: "plain", sizes: "S M L XL XXL", care: "cotton",
       colors: [["Faded Black", "#3a3631", "#e8c06a"], ["Clay", "#b06e4c", "#f2e9d6"], ["Bone", "#e6d9bd", "#6a4830"]],
       desc: "A boxy full-zip with a two-way brass zipper and a hood big enough for wet hair. The one that lives in the car.",
-      details: ["500 gsm loopback cotton fleece", "Boxy fit, two-way brass zip", "Small embroidered script at left chest"], pair: ["jetty-long-short", "est-2024-pocket-tee", "longboard-boardshort"] },
+      details: ["500 gsm loopback cotton fleece", "Boxy fit, two-way brass zip", "Small embroidered logo at left chest"], pair: ["jetty-long-short", "est-2024-pocket-tee", "longboard-boardshort"] },
 
     /* ------------ POST BEACH · tees ------------ */
     { id: "tropics-logo-tee", name: "Tropics Logo Tee", col: "post-beach", type: "tees", price: 58, shape: "tee", pattern: "word", sizes: "S M L XL XXL", care: "cotton",
       colors: [["Bone", "#eadfc7", "#d8672f"], ["Faded Black", "#3a3631", "#e8c06a"], ["Lagoon", "#4f8580", "#f2e9d6"]],
-      desc: "The script logo on our boxy tee. Heavy jersey, wide neck rib, sleeves that hit the elbow.",
+      desc: "The block logo on our boxy tee. Heavy jersey, wide neck rib, sleeves that hit the elbow.",
       details: ["280 gsm combed cotton jersey", "Boxy fit with dropped shoulder", "Water-based chest print"], pair: ["court-mesh-short", "jetty-long-short", "volley-swim-trunk"] },
     { id: "boxy-sunrise-tee", name: "Boxy Sunrise Tee", col: "post-beach", type: "tees", price: 62, shape: "tee", pattern: "sunset", sizes: "S M L XL XXL", care: "cotton", tag: "New",
       colors: [["Bone", "#eadfc7", "#d8672f"], ["Mustard", "#dba23a", "#b9552e"], ["Cocoa", "#6a4830", "#e8c06a"]],
