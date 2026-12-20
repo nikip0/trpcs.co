@@ -33,34 +33,30 @@
       chest: [152, 196],
       lines: (c, a) => `<path d="M140 84 Q150 26 200 24 Q250 26 260 84 Q200 142 140 84 Z" fill="${dark(c, .14)}"/><path d="M160 84 Q200 124 240 84 Q226 52 200 52 Q174 52 160 84Z" fill="${dark(c, .34)}" stroke="none"/><path d="M200 112 V392" stroke="${a}" stroke-width="3" stroke-dasharray="3 3"/><path d="M118 300 L160 300 L166 362 L112 362 Z M282 300 L240 300 L234 362 L288 362 Z" opacity=".6"/><path d="M100 376 H300" opacity=".6"/><path d="M22 318 L76 332 M378 318 L324 332" opacity=".5"/><text x="150" y="200" font-family="Anton, sans-serif" font-size="17" fill="${a}" stroke="none" text-anchor="middle">TROPICS</text>`
     },
-    boardshort: { d: shorts(250, 16), L: 250, f: 16, lace: true },
-    "boardshort-long": { d: shorts(290, 18), L: 290, f: 18, lace: true },
-    trunk: { d: shorts(170, 24), L: 170, f: 24 },
     longshort: { d: shorts(300, 26), L: 300, f: 26, fly: true },
     bball: { d: shorts(256, 38), L: 256, f: 38, band: true },
-    triangle: {
-      d: "M70 268 L168 132 L196 272 Z M330 268 L232 132 L204 272 Z",
-      lines: (c, a) => `<path d="M168 132 Q200 30 232 132" stroke="${dark(c, .1)}" stroke-width="3"/><path d="M28 274 H372" stroke="${dark(c, .1)}" stroke-width="3"/><path d="M28 274 q-10 14 -4 30 M372 274 q10 14 4 30" stroke="${dark(c, .1)}" stroke-width="3"/>`
+    cap: {
+      d: "M96 246 Q88 128 200 112 Q312 128 304 246 Q200 270 96 246 Z M96 246 Q200 270 304 246 L326 262 Q200 336 74 262 Z",
+      chest: [200, 196], fs: 34,
+      lines: c => `<path d="M96 246 Q200 270 304 246 L326 262 Q200 336 74 262 Z" fill="#1c1813" fill-opacity=".1"/><path d="M92 266 Q200 322 308 266" opacity=".45"/><path d="M200 112 V168" opacity=".5"/><path d="M200 112 Q146 150 134 253 M200 112 Q254 150 266 253" opacity=".45"/><circle cx="200" cy="111" r="6" fill="${dark(c, .2)}"/><circle cx="164" cy="150" r="2.5"/><circle cx="236" cy="150" r="2.5"/>`
     },
-    bandeau: {
-      d: "M52 176 Q126 160 186 196 Q200 204 214 196 Q274 160 348 176 L348 262 Q274 280 214 240 Q200 232 186 240 Q126 280 52 262 Z",
-      lines: c => `<path d="M186 196 Q200 218 186 240 M214 196 Q200 218 214 240" /><rect x="188" y="198" width="24" height="40" rx="9" fill="${dark(c, .12)}"/>`
+    trucker: {
+      d: "M92 246 Q84 104 200 96 Q316 104 308 246 Q200 270 92 246 Z M92 246 Q200 270 308 246 L330 262 Q200 332 70 262 Z",
+      lines: (c, a) => `<path d="M132 253 Q120 112 200 98 Q280 112 268 253 Q200 268 132 253 Z" fill="${a}"/><path d="M92 246 Q200 270 308 246 L330 262 Q200 332 70 262 Z" fill="${c}"/><path d="M92 246 Q200 270 308 246 L330 262 Q200 332 70 262 Z" fill="#1c1813" fill-opacity=".1" stroke="none"/><path d="M88 266 Q200 320 312 266" opacity=".45"/><circle cx="200" cy="96" r="6" fill="${c}"/><g stroke="none" fill="${c}" text-anchor="middle"><text x="200" y="186" font-family="Anton, sans-serif" font-size="33">TROPICS</text><text x="200" y="206" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="10.5" letter-spacing="4">SURF CLUB</text></g>`
     },
-    scoop: {
-      d: "M108 128 L144 128 Q200 250 256 128 L292 128 L308 268 Q200 294 92 268 Z",
-      lines: (c, a) => `<path d="M144 128 Q200 250 256 128" stroke="${a}" stroke-width="5"/><path d="M92 268 Q200 294 308 268" stroke="${a}" stroke-width="5"/><path d="M108 128 L92 268 M292 128 L308 268" stroke="${a}" stroke-width="4"/><path d="M108 128 Q112 60 126 40 M144 128 Q140 70 126 40 M292 128 Q288 60 274 40 M256 128 Q260 70 274 40" stroke="${a}" stroke-width="4"/>`
+    bucket: {
+      d: "M132 132 Q200 114 268 132 L288 258 Q200 280 112 258 Z M112 258 Q200 280 288 258 L350 326 Q200 372 50 326 Z",
+      chest: [200, 208], fs: 27,
+      lines: c => `<path d="M112 258 Q200 280 288 258 L350 326 Q200 372 50 326 Z" fill="#1c1813" fill-opacity=".09"/><path d="M91 281 Q200 311 309 281 M71 303 Q200 341 329 303" opacity=".4"/><path d="M132 132 Q200 152 268 132" opacity=".5"/><circle cx="127" cy="194" r="2.6"/><circle cx="125" cy="210" r="2.6"/><circle cx="273" cy="194" r="2.6"/><circle cx="275" cy="210" r="2.6"/>`
     },
-    bottom: {
-      d: "M74 150 L326 150 L318 204 Q246 226 226 318 L174 318 Q154 226 82 204 Z",
-      lines: (c, a) => `<path d="M74 150 H326" stroke="${a}" stroke-width="5"/><path d="M82 204 Q154 226 174 318 M318 204 Q246 226 226 318" stroke="${a}" stroke-width="4"/>`
-    },
-    "bottom-high": {
-      d: "M70 132 L330 132 L326 166 Q240 214 228 324 L172 324 Q160 214 74 166 Z",
-      lines: c => `<path d="M70 144 H330" opacity=".5"/>`
-    },
-    "bottom-tie": {
-      d: "M92 160 L308 160 L304 206 Q242 226 224 318 L176 318 Q158 226 96 206 Z",
-      lines: c => `<g stroke="${dark(c, .1)}" stroke-width="3"><path d="M92 164 q-30 -34 -52 -10 q20 10 52 10 M92 164 q-40 6 -46 40 M92 164 q-22 24 -18 52"/><path d="M308 164 q30 -34 52 -10 q-20 10 -52 10 M308 164 q40 6 46 40 M308 164 q22 24 18 52"/></g>`
+    beanie: {
+      d: "M104 268 Q98 128 200 118 Q302 128 296 268 Z M94 262 H306 V330 Q200 344 94 330 Z",
+      lines: (c, a) => {
+        let ribs = "", cuff = "";
+        for (let x = 120; x <= 280; x += 16) ribs += `M${x} 262 Q${x} 176 ${200 + (x - 200) * .22} 124 `;
+        for (let x = 106; x <= 294; x += 12) cuff += `M${x} 266 V${330 + 12 * (1 - Math.pow((x - 200) / 106, 2))} `;
+        return `<path d="${ribs}" opacity=".32"/><path d="M94 262 H306 V330 Q200 344 94 330 Z" fill="${dark(c, .1)}"/><path d="${cuff}" opacity=".3"/><rect x="172" y="282" width="56" height="24" fill="${a}" stroke="none"/><text x="200" y="299.5" font-family="Anton, sans-serif" font-size="13" fill="${c}" stroke="none" text-anchor="middle" letter-spacing=".5">TROPICS</text>`;
+      }
     }
   };
 
@@ -104,7 +100,12 @@
       return `<g transform="translate(${cx} ${cy + 26})"><path d="M-70 0 A70 70 0 0 1 70 0 Z" fill="${c2}"/><path d="M-52 0 A52 52 0 0 1 52 0 Z" fill="${acc}"/><path d="M-32 0 A32 32 0 0 1 32 0 Z" fill="${c3}"/><rect x="-80" y="-13" width="160" height="5" fill="${base}"/><rect x="-80" y="-27" width="160" height="4" fill="${base}"/><rect x="-80" y="-40" width="160" height="3" fill="${base}"/><text y="22" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="12" letter-spacing="3" fill="${acc}" text-anchor="middle">TROPICS · EST. 2024</text></g>`;
     }
     if (pat === "word") {
-      return `<text x="${cx}" y="${cy + 8}" font-family="Anton, sans-serif" font-size="54" fill="${acc}" text-anchor="middle" letter-spacing="1">TROPICS</text>`;
+      return `<text x="${cx}" y="${cy + (s.fs ? s.fs * .36 : 8)}" font-family="Anton, sans-serif" font-size="${s.fs || 54}" fill="${acc}" text-anchor="middle" letter-spacing="1">TROPICS</text>`;
+    }
+    if (pat === "cord") {
+      let o = "";
+      for (let x = 4; x < 400; x += 9) o += `<rect x="${x}" y="0" width="3" height="440" fill="${dark(base, .2)}" opacity=".55"/>`;
+      return o + `<rect x="${cx - 37}" y="${cy - 17}" width="74" height="30" fill="${acc}"/><text x="${cx}" y="${cy + 3.5}" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="10.5" letter-spacing="2" fill="${base}" text-anchor="middle">EST. 2024</text>`;
     }
     if (pat === "arch") {
       const id = "arc" + (++uid);
@@ -122,8 +123,7 @@
   function shortsLines(s, base, acc) {
     const h = 70 + s.L, ln = dark(base, .32);
     let o = `<path d="M96 70 H304 V94 H96 Z" fill="${dark(base, .1)}" stroke="none"/><path d="M96 94 H304" stroke="${ln}"/><path d="M200 94 V196" stroke="${ln}" opacity=".7"/>`;
-    if (s.lace) o += `<path d="M188 74 L212 90 M212 74 L188 90" stroke="${acc}" stroke-width="2.5"/><path d="M194 92 q-8 22 -2 40 M206 92 q8 22 2 40" stroke="${acc}" stroke-width="2.5"/>`;
-    else if (s.fly) o += `<circle cx="200" cy="82" r="5" fill="${acc}" stroke="none"/><path d="M200 94 q16 40 -2 70" stroke="${ln}" opacity=".6"/><path d="M110 100 q26 6 30 40 M290 100 q-26 6 -30 40" stroke="${ln}" opacity=".6"/>`;
+    if (s.fly) o += `<circle cx="200" cy="82" r="5" fill="${acc}" stroke="none"/><path d="M200 94 q16 40 -2 70" stroke="${ln}" opacity=".6"/><path d="M110 100 q26 6 30 40 M290 100 q-26 6 -30 40" stroke="${ln}" opacity=".6"/>`;
     else o += `<path d="M192 86 q-10 26 -4 44 M208 86 q10 26 4 44" stroke="${acc}" stroke-width="2.5"/><path d="M110 78 H290" stroke="${ln}" opacity=".35" stroke-dasharray="2 5"/>`;
     o += `<path d="M${96 - s.f + 2} ${h - 8} H184 M216 ${h - 8} H${304 + s.f - 2}" stroke="${ln}" opacity=".45"/>`;
     return o;
@@ -132,10 +132,10 @@
   window.garmentSVG = function (p, colorIndex, cls) {
     const s = SHAPES[p.shape], c = p.colors[colorIndex || 0], base = c[1], acc = c[2];
     const id = "g" + (++uid), ln = dark(base, .34);
-    const VB = { tee: "0 8 400 440", hoodie: "0 -12 400 440", ziphoodie: "0 -12 400 440", triangle: "40 2 320 352", bandeau: "30 33 340 374", scoop: "40 -8 320 352", bottom: "40 58 320 352", "bottom-high": "40 52 320 352", "bottom-tie": "20 41 360 396" };
+    const VB = { tee: "0 8 400 440", hoodie: "0 -12 400 440", ziphoodie: "0 -12 400 440", cap: "40 28 320 352", trucker: "40 18 320 352", bucket: "20 36 360 396", beanie: "40 54 320 352" };
     const vb = s.L ? `0 ${70 + s.L / 2 - 220} 400 440` : VB[p.shape];
     const full = `x="-100" y="-200" width="600" height="900"`;
-    const mesh = p.shape === "bball" ? `<pattern id="${id}m" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="${dark(base, .22)}"/></pattern>` : "";
+    const mesh = p.shape === "bball" || p.shape === "trucker" ? `<pattern id="${id}m" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="${dark(base, .22)}"/></pattern>` : "";
     return `<svg class="${cls || ""}" viewBox="${vb}" role="img" aria-label="${p.name} in ${c[0]}" xmlns="http://www.w3.org/2000/svg">
 <defs><clipPath id="${id}"><path d="${s.d}"/></clipPath>
 <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6e2" stop-opacity=".2"/><stop offset=".5" stop-color="#fff6e2" stop-opacity="0"/><stop offset="1" stop-color="#2a1a08" stop-opacity=".2"/></linearGradient>${mesh}</defs>

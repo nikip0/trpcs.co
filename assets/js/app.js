@@ -8,6 +8,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const page = document.body.dataset.page;
   const typeName = p => T.collections[p.col].types[p.type];
+  const sizeText = z => (z === "OS" ? "One size" : "Size " + z);
 
   /* ---------------- film playback ---------------- */
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -53,7 +54,7 @@
       box.innerHTML = bag.length ? bag.map((l, i) => {
         const p = byId(l.id);
         return `<div class="line"><a class="line-img" href="product.html?id=${p.id}">${garmentSVG(p, l.color)}</a>
-          <div><b><a href="product.html?id=${p.id}">${esc(p.name)}</a></b><small>${esc(p.colors[l.color][0])} · Size ${esc(l.size)}</small>
+          <div><b><a href="product.html?id=${p.id}">${esc(p.name)}</a></b><small>${esc(p.colors[l.color][0])} · ${esc(sizeText(l.size))}</small>
           <div class="qty"><button data-q="${i}:-1" aria-label="Remove one">–</button><span>${l.qty}</span><button data-q="${i}:1" aria-label="Add one">+</button></div></div>
           <div class="line-end"><b>${money(p.price * l.qty)}</b><button data-rm="${i}">Remove</button></div></div>`;
       }).join("") : `<div class="bag-empty">Your bag is empty.<br><a href="shop.html">Shop everything</a></div>`;
@@ -102,21 +103,14 @@
   const rvIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rvIO.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
   const reveal = root => $$(".rv:not(.in)", root).forEach(e => rvIO.observe(e));
 
-  /* ---------------- home ---------------- */
-  function initHome() {
-    if (!$("#home-beach")) return;
-    const pick = ids => ids.map(byId).map(card).join("");
-    $("#home-beach").innerHTML = pick(["hibiscus-triangle-top", "dawn-patrol-boardshort", "paradiso-print-trunk", "shorebreak-bandeau-top", "stripe-scallop-boardshort", "volley-swim-trunk"]);
-    $("#home-post").innerHTML = pick(["boxy-sunfade-hoodie", "sunset-league-short", "boxy-sunrise-tee", "jetty-long-short", "tropics-arch-hoodie", "court-mesh-short"]);
-  }
-
   /* ---------------- collection ---------------- */
   function initCollection() {
     const key = document.body.dataset.collection, col = T.collections[key];
-    const filters = col ? { all: "All", ...col.types } : { all: "All", beachwear: "Beachwear", "post-beach": "Post Beach" };
-    const pool = col ? T.products.filter(p => p.col === key) : T.products;
-    const breakFilm = key === "beachwear" ? "lineup" : key === "post-beach" ? "silhouette" : "barrel";
-    const breakLine = key === "beachwear" ? ["salt first.", "Board shorts · Swim trunks · Bikinis"] : key === "post-beach" ? ["then the rest of the day.", "Hoodies · Tees · Long shorts · Basketball shorts"] : ["before & after the water.", "Tropics · Est. 2024"];
+    const order = Object.keys(T.collections);
+    const filters = col ? { all: "All", ...col.types } : { all: "All", ...Object.fromEntries(order.map(k => [k, T.collections[k].name])) };
+    const pool = col ? T.products.filter(p => p.col === key) : order.flatMap(k => T.products.filter(p => p.col === k));
+    const breakFilm = col ? col.breakFilm : "barrel";
+    const breakLine = col ? col.breakLine : ["after the water.", "Tops · Bottoms · Hats"];
     let cur = new URLSearchParams(location.search).get("type");
     if (!filters[cur]) cur = "all";
     const bar = $("#filters"), grid = $("#grid");
@@ -153,7 +147,10 @@
     let color = 0, size = null;
     document.title = `${p.name} · Tropics`;
     const m = $('meta[name="description"]'); if (m) m.content = p.desc;
-    const fitRow = p.col === "post-beach" && (p.type === "hoodies" || p.type === "tees") ? "Cut boxy and oversized on purpose. Take your usual size for the intended fit, or size down for a regular fit." : p.type === "bikinis" ? "True to size. Between sizes, take the larger for tops and the smaller for bottoms." : "True to size with room in the leg. Between sizes, size down.";
+    const fitRow = p.col === "tops" ? "Cut boxy and oversized on purpose. Take your usual size for the intended fit, or size down for a regular fit."
+      : p.col === "hats" ? (sizes.length === 1 ? "One size. Fits most heads from 21.5 to 24 inches around." : "Two sizes. S/M fits heads up to 22.5 inches around, L/XL fits 22.5 to 24.")
+      : "True to size with room in the leg. Between sizes, size down.";
+    if (sizes.length === 1) size = sizes[0];
     root.innerHTML = `
       <div class="pdp-stage" id="stage"></div>
       <div class="pdp-info">
@@ -162,21 +159,21 @@
         <p class="pdp-price">${money(p.price)} ${C.currency}</p>
         <p class="pdp-desc">${esc(p.desc)}</p>
         <div class="opt"><div class="opt-label"><span>Colour: <b id="color-name"></b></span></div><div class="colors" id="colors"></div></div>
-        <div class="opt"><div class="opt-label"><span>Select size</span><a href="size-guide.html">Size guide</a></div><div class="sizes" id="sizes"></div></div>
+        <div class="opt"><div class="opt-label"><span>${sizes.length === 1 ? "Size" : "Select size"}</span><a href="size-guide.html">Size guide</a></div><div class="sizes" id="sizes"></div></div>
         <button class="btn wide pdp-add" id="add">Add to bag</button>
         <p class="pdp-note" id="note" role="status"></p>
         <div class="acc">
           <details open><summary>Details</summary><div class="acc-body"><ul>${p.details.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div></details>
           <details><summary>Sizing</summary><div class="acc-body">${fitRow} Full measurements are in the <a href="size-guide.html" style="border-bottom:1px solid">size guide</a>.</div></details>
           <details><summary>Care instructions</summary><div class="acc-body"><ul>${T.care[p.care].map(d => `<li>${d}</li>`).join("")}</ul></div></details>
-          <details><summary>Shipping &amp; returns</summary><div class="acc-body">Ships in 2 to 4 business days. Free US shipping over ${money(C.freeShippingOver)}, flat ${money(C.flatShipping)} under. Returns accepted within 30 days, unworn with tags. Swimwear must have the hygiene liner intact. See <a href="shipping.html" style="border-bottom:1px solid">shipping &amp; returns</a>.</div></details>
+          <details><summary>Shipping &amp; returns</summary><div class="acc-body">Ships in 2 to 4 business days. Free US shipping over ${money(C.freeShippingOver)}, flat ${money(C.flatShipping)} under. Returns accepted within 30 days, unworn with tags. See <a href="shipping.html" style="border-bottom:1px solid">shipping &amp; returns</a>.</div></details>
         </div>
       </div>`;
     function draw() {
       $("#stage").innerHTML = garmentSVG(p, color);
       $("#color-name").textContent = p.colors[color][0];
       $("#colors").innerHTML = p.colors.map((c, i) => `<button data-c="${i}" aria-pressed="${i === color}"><i style="background:${c[1]}"></i>${esc(c[0])}</button>`).join("");
-      $("#sizes").innerHTML = sizes.map(s => `<button data-s="${s}" aria-pressed="${s === size}">${s}</button>`).join("");
+      $("#sizes").innerHTML = sizes.map(s => `<button data-s="${s}" aria-pressed="${s === size}">${s === "OS" ? "One size" : s}</button>`).join("");
     }
     root.addEventListener("click", e => {
       const c = e.target.closest("[data-c]"), s = e.target.closest("[data-s]");
@@ -194,13 +191,13 @@
 
   /* ---------------- checkout ---------------- */
   function orderText() {
-    return bag.map(l => { const p = byId(l.id); return `${l.qty} x ${p.name} / ${p.colors[l.color][0]} / Size ${l.size} / ${money(p.price * l.qty)}`; }).join("\n") +
+    return bag.map(l => { const p = byId(l.id); return `${l.qty} x ${p.name} / ${p.colors[l.color][0]} / ${sizeText(l.size)} / ${money(p.price * l.qty)}`; }).join("\n") +
       `\n\nSubtotal: ${money(bagTotal())}\nShipping: ${shipping() ? money(shipping()) : "Free"}\nTotal: ${money(bagTotal() + shipping())} ${C.currency}`;
   }
   function renderCheckout() {
     const sum = $("#co-sum"); if (!sum) return;
     $("#co-empty").hidden = !!bag.length; $("#co-body").hidden = !bag.length;
-    sum.innerHTML = bag.map(l => { const p = byId(l.id); return `<div class="line"><div class="line-img">${garmentSVG(p, l.color)}</div><div><b>${esc(p.name)}</b><small>${esc(p.colors[l.color][0])} · Size ${esc(l.size)} · Qty ${l.qty}</small></div><div class="line-end"><b>${money(p.price * l.qty)}</b></div></div>`; }).join("") +
+    sum.innerHTML = bag.map(l => { const p = byId(l.id); return `<div class="line"><div class="line-img">${garmentSVG(p, l.color)}</div><div><b>${esc(p.name)}</b><small>${esc(p.colors[l.color][0])} · ${esc(sizeText(l.size))} · Qty ${l.qty}</small></div><div class="line-end"><b>${money(p.price * l.qty)}</b></div></div>`; }).join("") +
       `<div class="co-row" style="margin-top:12px"><span>Subtotal</span><span>${money(bagTotal())}</span></div><div class="co-row"><span>US shipping</span><span>${shipping() ? money(shipping()) : "Free"}</span></div><div class="co-row total"><span>Total</span><span>${money(bagTotal() + shipping())} ${C.currency}</span></div>`;
   }
   function initCheckout() {
@@ -277,7 +274,6 @@
   $$("[data-year]").forEach(e => e.textContent = new Date().getFullYear());
 
   initReels();
-  if (page === "home") initHome();
   if (page === "collection") initCollection();
   if (page === "product") initProduct();
   if (page === "checkout") initCheckout();
